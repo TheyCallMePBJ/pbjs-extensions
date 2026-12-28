@@ -7,16 +7,17 @@ import type { Chapter, SortingOption, Tag } from "@paperback/types";
 
 export const DOMAIN = "https://demonicscans.org";
 
-// Values of the "status" and "orderby" fields on /advanced.php
+// Values of the "status" and "orderby" fields on /advanced.php. The latter have a space instead of
+// the underscore, but the app doesn't accept that in IDs.
 export const STATUSES: Tag[] = [
   { id: "all", title: "All" },
   { id: "ongoing", title: "Ongoing" },
   { id: "completed", title: "Completed" },
 ];
 export const SORTING_OPTIONS: SortingOption[] = [
-  { id: "VIEWS DESC", label: "Top Views" },
-  { id: "ID DESC", label: "Recently Added" },
-  { id: "NAME ASC", label: "A to Z" },
+  { id: "VIEWS_DESC", label: "Top Views" },
+  { id: "ID_DESC", label: "Recently Added" },
+  { id: "NAME_ASC", label: "A to Z" },
 ];
 
 // Paths of the lists that are used as discover sections, with the section ID as key

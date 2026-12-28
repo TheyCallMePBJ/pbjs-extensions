@@ -22,6 +22,7 @@ import {
   type ToggleRowProps,
 } from "@paperback/types";
 
+import { createId } from "../../../shared/id";
 import { getSyncStatus } from "../../../shared/progress";
 import { CLIENT_ID } from "../../config";
 import { type JwtPayload, type Viewer, viewerQuery } from "../../GraphQL/Viewer";
@@ -193,7 +194,7 @@ class ProfileViewForm extends Form {
             title: "Advanced Scoring Fields",
             layout: "list",
             items: value.Viewer.mediaListOptions.mangaList.advancedScoring.map((v) => {
-              return { id: v.toLowerCase().replaceAll(" ", "-"), title: v };
+              return { id: createId(v), title: v };
             }),
             value: [],
             minItemCount: 0,
@@ -204,7 +205,7 @@ class ProfileViewForm extends Form {
             title: "Custom Lists",
             layout: "list",
             items: value.Viewer.mediaListOptions.mangaList.customLists.map((v) => {
-              return { id: v.toLowerCase().replaceAll(" ", "-"), title: v };
+              return { id: createId(v), title: v };
             }),
             value: [],
             minItemCount: 0,
@@ -221,7 +222,7 @@ class ProfileViewForm extends Form {
             title: "List Order",
             layout: "list",
             items: value.Viewer.mediaListOptions.mangaList.sectionOrder.map((v) => {
-              return { id: v.toLowerCase().replaceAll(" ", "-"), title: v };
+              return { id: createId(v), title: v };
             }),
             value: [],
             minItemCount: 0,

@@ -11,6 +11,8 @@ import { expect, test } from "vitest";
 import * as asura from "../../src/AsuraScans/parsers";
 import * as demon from "../../src/MangaDemon/parsers";
 import * as katana from "../../src/MangaKatana/parsers";
+import { createId } from "../../src/shared/id";
+import { expectValidIds } from "../ids";
 
 const demonUpdate = (href: string, title: string) => `
   <div class="updates-element"><div class="thumb"><a href="${href}">
@@ -181,4 +183,18 @@ test("AsuraScans: details and pages, with and without the additional data object
     });
     expect(asura.parseChapterPages(JSON.stringify(wrap(pages)))).toEqual(["https://i/1.webp"]);
   }
+});
+
+test("creates IDs that the app accepts", () => {
+  expect(createId("Our Translation")).toBe("our-translation");
+  expect(createId("Boys' Love!")).toBe("boys%27-love%21");
+  for (const id of ["Our Translation", "Boys' Love! *~", '漫画, "new"']) {
+    expect(() => expectValidIds({ id })).toThrow("Invalid ID");
+    expectValidIds({ id: createId(id) });
+  }
+
+  expectValidIds(
+    demon.parseMangaDetails(`<div id="manga-page"><img src="a.webp" alt="A"></div>
+      <div class="genres-list"><li>Our Translation</li><li>Martial Arts</li></div>`),
+  );
 });

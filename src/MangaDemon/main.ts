@@ -110,7 +110,7 @@ export class MangaDemonExtension implements ExtensionImpl<typeof pbconfig> {
       `list=${page}`,
       ...(query.metadata?.genres ?? []).map((genre) => `genre[]=${genre}`),
       `status=${query.metadata?.status ?? "all"}`,
-      `orderby=${encodeURIComponent(sortingOption?.id ?? SORTING_OPTIONS[0]!.id)}`,
+      `orderby=${(sortingOption?.id ?? SORTING_OPTIONS[0]!.id).replace("_", "%20")}`,
     ];
     const body = await site.get(`${DOMAIN}/advanced.php?${parameters.join("&")}`);
     const { items, hasNextPage } = parseAdvancedSearch(body);

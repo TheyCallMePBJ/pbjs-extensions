@@ -10,6 +10,7 @@ import { beforeAll, expect, test } from "vitest";
 import type { AsuraScans } from "../../src/AsuraScans/main";
 import type { MangaDemon } from "../../src/MangaDemon/main";
 import type { MangaKatana } from "../../src/MangaKatana/main";
+import { expectValidIds } from "../ids";
 
 type TestCase = {
   domain: string;
@@ -44,6 +45,7 @@ export function testSource({ domain, source, mangaId, title, search, filters }: 
     for (const section of await source.getDiscoverSections()) {
       const { items, metadata } = await source.getDiscoverSectionItems(section, undefined);
       expect(items.length, section.id).toBeGreaterThan(3);
+      expectValidIds([section, items]);
       if (section.type === DiscoverSectionType.genres) continue;
 
       const ids = items.map((item) => ("mangaId" in item ? item.mangaId : ""));
@@ -86,6 +88,7 @@ export function testSource({ domain, source, mangaId, title, search, filters }: 
 
     const form = await source.getAdvancedSearchForm(query("", filters));
     expect(form.getSections()).not.toEqual([]);
+    expectValidIds([filtered.items, first.items, sorting, form.getSections()]);
     expect(form.getSearchQueryMetadata()).toEqual(filters);
   });
 
@@ -99,6 +102,7 @@ export function testSource({ domain, source, mangaId, title, search, filters }: 
 
     const chapters = await source.getChapters(manga);
     expect(chapters.length).toBeGreaterThan(50);
+    expectValidIds([manga, chapters]);
     expect(new Set(chapters.map((chapter) => chapter.chapterId)).size).toBe(chapters.length);
     expect(chapters.every((chapter) => Number.isFinite(chapter.chapNum))).toBe(true);
     expect(chapters.every((chapter) => chapter.publishDate)).toBe(true);

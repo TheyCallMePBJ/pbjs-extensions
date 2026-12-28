@@ -7,6 +7,7 @@ import type { MangaInfo, Tag } from "@paperback/types";
 import * as cheerio from "cheerio";
 
 import { rateContent } from "../shared/contentRating";
+import { createId } from "../shared/id";
 import { encodeImageUrl } from "../shared/site";
 import {
   ADULT_GENRES,
@@ -172,7 +173,11 @@ export function parseMangaDetails(body: string): MangaInfo {
     status: stats.get("Status") || undefined,
     rating: Number.isNaN(rating) ? undefined : rating / 100,
     tagGroups: [
-      { id: "genres", title: "Genres", tags: genres.map((genre) => ({ id: genre, title: genre })) },
+      {
+        id: "genres",
+        title: "Genres",
+        tags: genres.map((genre) => ({ id: createId(genre), title: genre })),
+      },
     ],
   };
 }

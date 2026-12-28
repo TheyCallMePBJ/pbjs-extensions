@@ -10,7 +10,7 @@ import { ContentRating, type ExtensionInfo, SourceIntents } from "@paperback/typ
 export default {
   name: "AniList",
   description: "Extension that syncs reading progress and lists with anilist.co.",
-  version: "2.0.0",
+  version: "2.0.1",
   icon: "icon.png",
   language: "en",
   contentRating: ContentRating.EVERYONE,

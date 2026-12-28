@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+// SPDX-FileCopyrightText: 2026 TheyCallMePBJ
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -10,6 +11,7 @@ import {
   type ManagedCollectionProviding,
 } from "@paperback/types";
 
+import { createId } from "../../../shared/id";
 import {
   managedCollectionQuery,
   type ManagedCollectionMedia,
@@ -60,7 +62,7 @@ export class ManagedCollectionImplementation implements ManagedCollectionProvidi
       }
 
       return {
-        id: `${viewer.Viewer.id.toString()}-${isCustomList}-${statusType}-${list.toLowerCase().replaceAll(" ", "-")}`,
+        id: `${viewer.Viewer.id.toString()}-${isCustomList}-${statusType}-${createId(list)}`,
         title: list,
         exclusiveGroup: isCustomList === "false" ? "status" : undefined,
       };
