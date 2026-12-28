@@ -1,0 +1,40 @@
+{
+  "name": "pbjs-extensions",
+  "private": true,
+  "description": "Paperback 0.9 extensions maintained by TheyCallMePBJ.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "tsc": "tsc",
+    "lint": "oxlint --type-aware --fix",
+    "lint:check": "oxlint --type-aware --deny-warnings",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "conformance": "npm run tsc && npm run lint:check && npm run format:check",
+    "bundle": "paperback-cli bundle",
+    "serve": "paperback-cli serve --port 8090",
+    "dev": "paperback-cli serve --watch --port 8090",
+    "logcat": "paperback-cli logcat",
+    "test": "vitest run tests/unit",
+    "test:live": "paperback-cli test --noConsole --output ./bundles/tests.json",
+    "test:sites": "vitest run tests/live"
+  },
+  "devDependencies": {
+    "@paperback/toolchain": "1.0.0-alpha.95",
+    "@paperback/types": "1.0.0-alpha.95",
+    "@types/chai": "^5.2.3",
+    "@types/node": "^24.0.0",
+    "chai": "^6.3.0",
+    "cheerio": "^1.2.0",
+    "node": "^24.0.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "node@24.24.0": true,
+    "protobufjs@7.6.6": true
+  }
+}

@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 TheyCallMePBJ
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Test Websites
+
+# Fails when a website changed in a way that breaks its extension
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Websites can show a Cloudflare challenge to GitHub, which isn't a problem in the app
+      - run: npm run test:live -- --ignoreCloudflareErrors
