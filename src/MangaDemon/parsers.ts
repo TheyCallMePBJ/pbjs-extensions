@@ -3,12 +3,14 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { ContentRating, type MangaInfo, type Tag } from "@paperback/types";
+import type { MangaInfo, Tag } from "@paperback/types";
 import * as cheerio from "cheerio";
 
+import { rateContent } from "../shared/contentRating";
 import { encodeImageUrl } from "../shared/site";
 import {
   ADULT_GENRES,
+  MATURE_GENRES,
   WEBTOON_GENRES,
   type ParsedChapter,
   type ParsedTitle,
@@ -164,9 +166,7 @@ export function parseMangaDetails(body: string): MangaInfo {
       .filter((title) => title !== "" && title !== primaryTitle),
     thumbnailUrl: encodeImageUrl($("#manga-page img").first().attr("src")),
     synopsis: $("div.white-font").first().text().trim(),
-    contentRating: genres.some((genre) => ADULT_GENRES.includes(genre))
-      ? ContentRating.ADULT
-      : ContentRating.MATURE,
+    contentRating: rateContent(genres, MATURE_GENRES, ADULT_GENRES),
     isWebtoon: genres.some((genre) => WEBTOON_GENRES.includes(genre)),
     author: stats.get("Author") || undefined,
     status: stats.get("Status") || undefined,

@@ -26,7 +26,8 @@ export const LIST_PATHS: Record<string, string> = {
   new: "newmangalist.php",
 };
 
-// Genres that make a title adult or a webtoon
+// Genres that make a title mature, adult, or a webtoon
+export const MATURE_GENRES = ["Ecchi", "Mature"];
 export const ADULT_GENRES = ["Smut"];
 export const WEBTOON_GENRES = ["Webtoons", "Murim"];
 

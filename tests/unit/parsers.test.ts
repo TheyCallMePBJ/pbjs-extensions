@@ -82,6 +82,18 @@ test("MangaDemon: details", () => {
 
 const url = "https://mangakatana.com/manga/title.12";
 
+test("rates titles by their genres, because the app blurs mature covers", () => {
+  const rateDemon = (genre: string) =>
+    demon.parseMangaDetails(`<div id="manga-page"><img src="a.webp" alt="A"></div>
+      <div class="genres-list"><li>Action</li><li>${genre}</li></div>`).contentRating;
+  const rateKatana = (genre: string) =>
+    katana.parseMangaDetails(`<h1 class="heading">A</h1><div id="single_book"><div class="genres">
+      <a href="https://mangakatana.com/genre/${genre}">${genre}</a></div></div>`).contentRating;
+
+  expect(["Comedy", "Ecchi", "Smut"].map(rateDemon)).toEqual(["SAFE", "MATURE", "ADULT"]);
+  expect(["comedy", "ecchi", "erotica"].map(rateKatana)).toEqual(["SAFE", "MATURE", "ADULT"]);
+});
+
 test("MangaKatana: lists, and the redirect of a single result", () => {
   const list = katana.parseTitleList(`<div id="book_list"><div class="item">
     <div class="wrap_img"><a href="${url}"><picture><source srcset="a.webp"><img src="a.jpg"></picture></a></div>
